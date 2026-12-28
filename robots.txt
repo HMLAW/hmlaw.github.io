@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://huiming-lin.sites.auslaw.com.au/sitemap.xml
