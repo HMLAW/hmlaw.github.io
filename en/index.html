@@ -17,17 +17,15 @@
   <section class="app-view visible" data-view="overview" id="vOverview">
       <div class="tech-hero">
         <div>
-          <div class="eyebrow-row">
-            <span class="glow-pill">BRISBANE · AUSTRALIA</span>
-
-
+          <div class="honour-strip" aria-label="Selected recognition">
+          <a href="https://www.lawyersweekly.com.au/australian-law-awards/winners/2025-winners-and-finalists" target="_blank" rel="noopener noreferrer" title="Property Lawyer of the Year · Official award listing" aria-label="Property Lawyer of the Year · Official award listing ↗"><img width="60" height="60" src="/assets/images/badge-property-lawyer-2025.webp" alt="Property Lawyer of the Year"><span aria-hidden="true">↗</span></a><a href="https://www.alpma.com.au/alpma-awards/2023-alpma-awards/" target="_blank" rel="noopener noreferrer" title="Future Leader Award · Official award listing" aria-label="Future Leader Award · Official award listing ↗"><img width="60" height="60" src="/assets/images/badge-alpma-future-leader-2023.webp" alt="Future Leader Award"><span aria-hidden="true">↗</span></a><a href="https://www.thelawyermag.com/au/best-in-law/the-most-influential-leading-lawyers-in-australia-most-influential-lawyers-2023/451710" target="_blank" rel="noopener noreferrer" title="Most Influential Lawyers · Young Influencers · Official honouree listing" aria-label="Most Influential Lawyers · Young Influencers · Official honouree listing ↗"><img width="60" height="60" src="/assets/images/badge-influential-lawyers-2023.webp" alt="Most Influential Lawyers · Young Influencers"><span aria-hidden="true">↗</span></a><a href="https://www.credly.com/organizations/harvey-ai-corporation/badges" target="_blank" rel="noopener noreferrer" title="Harvey Level 1 Legal Engineer · Issuer badge catalogue" aria-label="Harvey Level 1 Legal Engineer · Issuer badge catalogue ↗"><img width="60" height="60" src="/assets/images/badge-harvey-legal-engineer.webp" alt="Harvey Level 1 Legal Engineer"><span aria-hidden="true">↗</span></a>
           </div>
           <h1>Huiming Lin</h1>
           <div class="cn-sub">林汇铭 · Founder & Managing Partner, Auslaw Partners</div>
           <p class="lead">Cross-border lawyer. Law firm founder. Advocate for legal innovation.</p>
           <p class="intro">Based in Australia, connecting Asia-Pacific legal and commercial contexts through professional practice, legal technology and multicultural community engagement.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="c-btn c-btn-gold" id="jumpTools">Consultation checklist →</button>
+            <a href="#interact" class="c-btn c-btn-gold" id="jumpAI">Ask AuslawGPT →</a><button type="button" class="c-btn" id="jumpTools">Consultation checklist →</button>
             <a href="https://www.auslaw.com.au/bookings/" target="_blank" rel="noopener noreferrer" class="c-btn">Official Auslaw Booking ↗</a>
           </div>
         </div>
@@ -453,26 +451,9 @@
       </div>
         </div>
 
-        <!-- AuslawGPT Terminal + Official Booking -->
-        <div class="card">
-          <div class="j-code" style="margin-bottom:6px;">AUSLAWGPT PREVIEW · OFFICIAL RESOURCES (NON-AI)</div>
-          <h3 id="lookup" style="margin:0 0 8px;font-size:20px;">Legal information & booking</h3>
-          <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">Matches curated Australian government & court references. Local keyword search only. Do not enter confidential information.</p>
-          <div class="wiz-pills" style="margin-bottom:12px;">
-            <button type="button" class="wp" data-tfaq="0">What should I prepare before buying a home?</button><button type="button" class="wp" data-tfaq="1">What documents help with an employment issue?</button><button type="button" class="wp" data-tfaq="2">Where do I start with divorce in Australia?</button><button type="button" class="wp" data-tfaq="3">What Australian visa options are available?</button>
-          </div>
-          <form id="tQaForm" autocomplete="off">
-            <textarea id="tQaInput" rows="3" maxlength="400" required placeholder="Ask a general legal question (ZH or EN)..."></textarea>
-            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="submit" class="c-btn c-btn-gold">Query Reference</button>
-              <button type="button" class="c-btn" id="tQaClear">Clear</button>
-              <a href="https://www.auslaw.com.au/bookings/" target="_blank" rel="noopener noreferrer" class="c-btn">Official Booking Portal ↗</a>
-            </div>
-          </form>
-          <div class="term-box" aria-live="polite" id="tQaResult" hidden></div>
-        </div>
+        <section class="card" id="interact"><div class="j-code">AUSLAW PARTNERS / AI</div><h3>AuslawGPT · AI legal information</h3><p>General information only. Do not include personal or confidential details. This does not create a solicitor–client relationship.</p><a class="c-btn" href="https://huiming-lin.sites.auslaw.com.au/en/#interact">Open on Auslaw site ↗</a><p><a href="/en/faq/">Read FAQs</a> · <a href="https://www.auslaw.com.au/bookings/">Book a consultation</a></p></section>
       </div>
-    <section id="interact"><h3>AuslawGPT · AI legal information</h3><p>General information only. Do not include personal or confidential details. This does not create a solicitor–client relationship.</p><a class="c-btn" href="https://huiming-lin.sites.auslaw.com.au/en/#interact">Open on Auslaw site ↗</a></section></section>
+    </section>
 
   <!-- VIEW 6: CONTACT & PUBLIC INDEX -->
   <section class="app-view visible" data-view="contact" id="vContact">

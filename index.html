@@ -17,17 +17,15 @@
   <section class="app-view visible" data-view="overview" id="vOverview">
       <div class="tech-hero">
         <div>
-          <div class="eyebrow-row">
-            <span class="glow-pill">BRISBANE · AUSTRALIA</span>
-
-
+          <div class="honour-strip" aria-label="精选荣誉">
+          <a href="https://www.lawyersweekly.com.au/australian-law-awards/winners/2025-winners-and-finalists" target="_blank" rel="noopener noreferrer" title="年度房地产律师 · 官方获奖名单" aria-label="年度房地产律师 · 官方获奖名单 ↗"><img width="60" height="60" src="/assets/images/badge-property-lawyer-2025.webp" alt="年度房地产律师"><span aria-hidden="true">↗</span></a><a href="https://www.alpma.com.au/alpma-awards/2023-alpma-awards/" target="_blank" rel="noopener noreferrer" title="未来领袖奖 · 官方获奖名单" aria-label="未来领袖奖 · 官方获奖名单 ↗"><img width="60" height="60" src="/assets/images/badge-alpma-future-leader-2023.webp" alt="未来领袖奖"><span aria-hidden="true">↗</span></a><a href="https://www.thelawyermag.com/au/best-in-law/the-most-influential-leading-lawyers-in-australia-most-influential-lawyers-2023/451710" target="_blank" rel="noopener noreferrer" title="最具影响力律师 · 官方入选名单" aria-label="最具影响力律师 · 官方入选名单 ↗"><img width="60" height="60" src="/assets/images/badge-influential-lawyers-2023.webp" alt="最具影响力律师"><span aria-hidden="true">↗</span></a><a href="https://www.credly.com/organizations/harvey-ai-corporation/badges" target="_blank" rel="noopener noreferrer" title="Harvey 法律工程师一级 · 签发方课程与徽章" aria-label="Harvey 法律工程师一级 · 签发方课程与徽章 ↗"><img width="60" height="60" src="/assets/images/badge-harvey-legal-engineer.webp" alt="Harvey 法律工程师一级"><span aria-hidden="true">↗</span></a>
           </div>
           <h1>Huiming Lin</h1>
           <div class="cn-sub">林汇铭 · 澳和律业创始人兼管理合伙人</div>
           <p class="lead">跨境法律实践者、律所创始人、法律创新推动者。</p>
           <p class="intro">以澳洲为立足点，连接亚太法律与商业环境，将专业法律服务、技术创新和多元文化社区联系起来。</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="c-btn c-btn-gold" id="jumpTools">咨询准备清单 →</button>
+            <a href="#interact" class="c-btn c-btn-gold" id="jumpAI">向 AuslawGPT 提问 →</a><button type="button" class="c-btn" id="jumpTools">咨询准备清单 →</button>
             <a href="https://www.auslaw.com.au/bookings/" target="_blank" rel="noopener noreferrer" class="c-btn">澳和律业正式预约 ↗</a>
           </div>
         </div>
@@ -453,26 +451,9 @@
       </div>
         </div>
 
-        <!-- AuslawGPT Terminal + Official Booking -->
-        <div class="card">
-          <div class="j-code" style="margin-bottom:6px;">AUSLAWGPT PREVIEW · OFFICIAL RESOURCES (NON-AI)</div>
-          <h3 id="lookup" style="margin:0 0 8px;font-size:20px;">法律资料检索与预约</h3>
-          <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">当前匹配预先整理的澳洲官方权威资料（非生成式 AI）。请勿输入姓名或机密信息。</p>
-          <div class="wiz-pills" style="margin-bottom:12px;">
-            <button type="button" class="wp" data-tfaq="0">买房签约前该准备什么？</button><button type="button" class="wp" data-tfaq="1">处理雇佣问题需要哪些文件？</button><button type="button" class="wp" data-tfaq="2">澳洲离婚如何开始了解？</button><button type="button" class="wp" data-tfaq="3">澳洲签证有哪些选择？</button>
-          </div>
-          <form id="tQaForm" autocomplete="off">
-            <textarea id="tQaInput" rows="3" maxlength="400" required placeholder="输入中英文一般法律问题..."></textarea>
-            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="submit" class="c-btn c-btn-gold">检索参考信息</button>
-              <button type="button" class="c-btn" id="tQaClear">清空</button>
-              <a href="https://www.auslaw.com.au/bookings/" target="_blank" rel="noopener noreferrer" class="c-btn">正式预约入口 ↗</a>
-            </div>
-          </form>
-          <div class="term-box" aria-live="polite" id="tQaResult" hidden></div>
-        </div>
+        <section class="card" id="interact"><div class="j-code">AUSLAW PARTNERS / AI</div><h3>AuslawGPT · AI 法律问答</h3><p>仅供一般参考，不构成法律意见或委托关系。请勿提交个人信息或保密资料。</p><a class="c-btn" href="https://huiming-lin.sites.auslaw.com.au/zh/#interact">前往澳和律业站点提问 ↗</a><p><a href="/zh/faq/">查看常见问题</a> · <a href="https://www.auslaw.com.au/bookings/">预约律师</a></p></section>
       </div>
-    <section id="interact"><h3>AuslawGPT · AI 一般法律信息</h3><p>仅供一般参考，不构成法律意见或委托关系。请勿提交个人信息或保密资料。</p><a class="c-btn" href="https://huiming-lin.sites.auslaw.com.au/zh/#interact">前往澳和律业站点提问 ↗</a></section></section>
+    </section>
 
   <!-- VIEW 6: CONTACT & PUBLIC INDEX -->
   <section class="app-view visible" data-view="contact" id="vContact">

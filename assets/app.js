@@ -63,17 +63,18 @@
     document.getElementById('vOverview').innerHTML = `
       <div class="tech-hero">
         <div>
-          <div class="eyebrow-row">
-            <span class="glow-pill">BRISBANE · AUSTRALIA</span>
-
-
+          <div class="honour-strip" aria-label="${lang?'Selected recognition':'精选荣誉'}">
+          ${['property','future','influential','harvey'].map(key=>{
+            const badge=D.badges.find(x=>x.key===key);
+            return `<a href="${U(badge.urlKey)}" target="_blank" rel="noopener noreferrer" title="${esc(t(badge.title))} · ${esc(t(badge.label))}" aria-label="${esc(t(badge.title))} · ${esc(t(badge.label))} ↗"><img width="60" height="60" src="${D.images[key]}" alt="${esc(t(badge.title))}"><span aria-hidden="true">↗</span></a>`
+          }).join('')}
           </div>
           <h1>Huiming Lin</h1>
           <div class="cn-sub">林汇铭 · ${lang ? 'Founder & Managing Partner, Auslaw Partners' : '澳和律业创始人兼管理合伙人'}</div>
           <p class="lead">${esc(t(D.meta.lead))}</p>
           <p class="intro">${esc(t(D.meta.intro))}</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="c-btn c-btn-gold" id="jumpTools">${lang ? 'Consultation checklist →' : '咨询准备清单 →'}</button>
+            <a href="#interact" class="c-btn c-btn-gold" id="jumpAI">${lang?"Ask AuslawGPT":"向 AuslawGPT 提问"} →</a><button type="button" class="c-btn" id="jumpTools">${lang ? 'Consultation checklist →' : '咨询准备清单 →'}</button>
             <a href="${U('bookings')}" target="_blank" rel="noopener noreferrer" class="c-btn">${lang ? 'Official Auslaw Booking ↗' : '澳和律业正式预约 ↗'}</a>
           </div>
         </div>
@@ -239,27 +240,9 @@
           <div class="term-box" id="wizOutput"></div>
         </div>
 
-        <!-- AuslawGPT Terminal + Official Booking -->
-        <div class="card">
-          <div class="j-code" style="margin-bottom:6px;">AUSLAWGPT PREVIEW · OFFICIAL RESOURCES (NON-AI)</div>
-          <h3 id="lookup" style="margin:0 0 8px;font-size:20px;">${lang ? 'Legal information & booking' : '法律资料检索与预约'}</h3>
-          <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">${lang ? 'Matches curated Australian government & court references. Local keyword search only. Do not enter confidential information.' : '当前匹配预先整理的澳洲官方权威资料（非生成式 AI）。请勿输入姓名或机密信息。'}</p>
-          <div class="wiz-pills" style="margin-bottom:12px;">
-            ${D.faq.map((f, i) => `<button type="button" class="wp" data-tfaq="${i}">${esc(t(f.q))}</button>`).join('')}
-          </div>
-          <form id="tQaForm" autocomplete="off">
-            <textarea id="tQaInput" rows="3" maxlength="400" required placeholder="${lang ? 'Ask a general legal question (ZH or EN)...' : '输入中英文一般法律问题...'}"></textarea>
-            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="submit" class="c-btn c-btn-gold">${lang ? 'Query Reference' : '检索参考信息'}</button>
-              <button type="button" class="c-btn" id="tQaClear">${lang ? 'Clear' : '清空'}</button>
-              <a href="${U('bookings')}" target="_blank" rel="noopener noreferrer" class="c-btn">${lang ? 'Official Booking Portal ↗' : '正式预约入口 ↗'}</a>
-            </div>
-          </form>
-          <div class="term-box" aria-live="polite" id="tQaResult" hidden></div>
-        </div>
+        <section class="card" id="interact"></section>
       </div>
     `;
-
     function updateWizardOutput() {
       const area = D.intakeTopics.find(x => x.id === wizTopic);
       const place = D.placeOptions.find(x => x.id === wizPlace);
@@ -277,15 +260,16 @@
       document.getElementById('wizDl').addEventListener('click', () => D.downloadChecklist(lang, wizTopic, wizPlace, wizStage));
     }
     updateWizardOutput();
-    const live=location.hostname==='huiming-lin.sites.auslaw.com.au';
-    const ai=document.createElement('section');ai.id='interact';ai.className='card';ai.style.marginTop='20px';
-    ai.innerHTML=`<h3>AuslawGPT · ${lang?'AI legal information':'AI 一般法律信息'}</h3><p>${lang?'General information only. Do not include personal or confidential details. This does not create a solicitor–client relationship.':'仅供一般参考，不构成法律意见或委托关系。请勿提交个人信息或保密资料。'}</p>`+(live?`<form id="ask"><textarea required maxlength="600" aria-label="AuslawGPT" rows="3"></textarea><button class="c-btn c-btn-gold" type="submit">${lang?'Ask AuslawGPT':'提交一般问题'}</button></form><div aria-live="polite" class="term-box" hidden></div>`:`<a class="c-btn" href="https://huiming-lin.sites.auslaw.com.au${root}#interact">${lang?'Open on Auslaw site':'前往澳和律业站点提问'} ↗</a>`);
-    document.getElementById('vTools').append(ai);
+    const live=['huiming-lin.sites.auslaw.com.au','huiming-lin.auslaw-partn-8041.chatgpt.site'].includes(location.hostname);
+    const ai=document.getElementById('interact');
+    ai.innerHTML=`<div class="j-code">AUSLAW PARTNERS / AI</div><h3>AuslawGPT · ${lang?'AI legal information':'AI 法律问答'}</h3><p>${lang?'General information only. Do not include personal or confidential details. This does not create a solicitor–client relationship.':'仅供一般参考，不构成法律意见或委托关系。请勿提交个人信息或保密资料。'}</p>`+(live?`<form id="ask" autocomplete="off"><textarea required maxlength="600" aria-label="AuslawGPT" placeholder="${lang?'What should I prepare before buying a property in Queensland?':'例如：在昆士兰买房前需要准备什么？'}" rows="5"></textarea><button class="c-btn c-btn-gold" type="submit">${lang?'Ask AuslawGPT':'向 AuslawGPT 提问'}</button></form><div aria-live="polite" class="term-box" hidden></div>`:`<a class="c-btn" href="https://huiming-lin.sites.auslaw.com.au${root}#interact">${lang?'Open on Auslaw site':'前往澳和律业站点提问'} ↗</a>`);
+    document.getElementById('jumpAI').onclick=()=>{activeView='tools';syncViewVisibility()};
+    ai.insertAdjacentHTML('beforeend',`<p><a href="${root}faq/">${lang?'Read FAQs':'查看常见问题'}</a> · <a href="${U('bookings')}">${lang?'Book a consultation':'预约律师'}</a></p>`);
     if(live){
       const form=ai.querySelector('form'),q=form.querySelector('textarea'),answer=ai.querySelector('.term-box'),T=(a,b)=>[a,b];
       const consent=document.createElement('label');consent.style.cssText='display:flex;align-items:flex-start;gap:8px;font-size:.9rem;margin:12px 0';const check=document.createElement('input');check.type='checkbox';check.id='ai-consent';consent.append(check,document.createTextNode(t(T('我确认不提交私人或机密资料，并同意将普通问题发送至 OpenAI 处理。','I confirm I will not submit private or confidential details and agree to send my general question to OpenAI for processing.'))));form.insertBefore(consent,form.querySelector('button'));
 q.maxLength=600;
-async function showAnswer(){const val=q.value.trim();if(!val)return;answer.hidden=false;answer.replaceChildren();const head=document.createElement('strong'),body=document.createElement('p');body.style.whiteSpace='pre-wrap';answer.append(head,body);if(!check.checked){head.textContent=t(T('请先确认','Please confirm first'));body.textContent=t(T('勾选同意后再提交普通问题。','Check the consent box before sending a general question.'));return}head.textContent=t(T('正在生成一般法律信息…','Generating general legal information…'));const button=form.querySelector('button[type=submit]');if(button)button.disabled=true;try{const r=await fetch('/api/legal-qa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:val,consent:true})});const d=await r.json();head.textContent=t(T('AI 一般法律信息','AI general legal information'));if(!r.ok){body.textContent=d.error==='private_data'?t(T('检测到可能的个人资料，请删除后再试。','Possible personal data detected; remove it and try again.')):t(T('暂时无法回答该问题，请使用正式预约入口。','Unable to answer this question; use the official consultation link.'));return}body.textContent=d.answer;const link=document.createElement('a');link.href=d.source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=d.source.label;const note=document.createElement('p');note.textContent=d.disclaimer;answer.append(link,note)}catch{head.textContent=t(T('暂时无法连接','Temporarily unavailable'));body.textContent=t(T('请稍后重试或预约律师。','Try later or book a lawyer.'))}finally{if(button)button.disabled=false}}
+async function showAnswer(){const val=q.value.trim();if(!val)return;answer.hidden=false;answer.replaceChildren();const head=document.createElement('strong'),body=document.createElement('p');body.style.whiteSpace='pre-wrap';answer.append(head,body);if(!check.checked){head.textContent=t(T('请先确认','Please confirm first'));body.textContent=t(T('勾选同意后再提交普通问题。','Check the consent box before sending a general question.'));return}head.textContent=t(T('正在生成一般法律信息…','Generating general legal information…'));const button=form.querySelector('button[type=submit]');if(button)button.disabled=true;try{const r=await fetch('/api/legal-qa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:val,consent:true})});const d=await r.json();head.textContent=t(T('AI 法律问答','AI general legal information'));if(!r.ok){head.textContent=lang?'No AI answer generated':'本次未生成 AI 回答';if(d.error==='unsupported_topic'){body.textContent=lang?'Ask about property, employment, family, visas, business, disputes or consumer matters.':'请提问房产、雇佣、家庭、签证、商业、争议或消费者事务。';return}if(r.status===429){body.textContent=lang?'Usage limit reached. Please try later.':'已达到使用上限，请稍后再试。';return}body.textContent=d.error==='private_data'?t(T('检测到可能的个人资料，请删除后再试。','Possible personal data detected; remove it and try again.')):t(T('暂时无法回答该问题，请使用正式预约入口。','Unable to answer this question; use the official consultation link.'));return}body.textContent=d.answer;const link=document.createElement('a');link.href=d.source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=d.source.label;const note=document.createElement('p');note.textContent=d.disclaimer;answer.append(link,note)}catch{head.textContent=t(T('暂时无法连接','Temporarily unavailable'));body.textContent=t(T('请稍后重试或预约律师。','Try later or book a lawyer.'))}finally{if(button)button.disabled=false}}
       form.onsubmit=e=>{e.preventDefault();showAnswer()};
     }
     document.querySelectorAll('[data-wt]').forEach(b => b.addEventListener('click', () => {
@@ -304,23 +288,6 @@ async function showAnswer(){const val=q.value.trim();if(!val)return;answer.hidde
       updateWizardOutput();
     }));
 
-    const tQaInput = document.getElementById('tQaInput');
-    const tQaResult = document.getElementById('tQaResult');
-    function runTQa() {
-      const val = tQaInput.value.trim();
-      if (!val) return;
-      const hit = D.faq.find(x => x.keys.test(val));
-      tQaResult.hidden = false;
-      tQaResult.innerHTML = `<strong style="color:var(--gold);">${lang ? 'GENERAL REFERENCE (NON-AI)' : '参考信息（非 AI 生成）'}</strong><p style="margin:6px 0;">${esc(hit ? t(hit.a) : (lang ? 'Outside the four curated topics. Please use Official Booking to speak with a lawyer.' : '该问题不在当前四个主题范围内，请点击上方「正式预约入口」联系律师。'))}</p>${hit ? `<a href="${hit.url}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:700;">${esc(t(hit.source))} ↗</a>` : ''}`;
-    }
-    document.getElementById('tQaForm').addEventListener('submit', e => { e.preventDefault(); runTQa(); });
-    document.querySelectorAll('[data-tfaq]').forEach(b => b.addEventListener('click', () => {
-      tQaInput.value = t(D.faq[Number(b.dataset.tfaq)].q);
-      runTQa();
-    }));
-    document.getElementById('tQaClear').addEventListener('click', () => { tQaInput.value = ''; tQaResult.hidden = true; });
-
-    // VIEW 6: CONTACT & PUBLIC INDEX
     document.getElementById('vContact').innerHTML = `
       <div class="sec-title">
         <div><div class="j-code">05 · CONTACT &amp; SOURCES</div><h2>${lang ? 'Let’s connect.' : '保持联系与公开溯源索引'}</h2></div>
