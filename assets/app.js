@@ -69,24 +69,27 @@
             return `<a href="${U(badge.urlKey)}" target="_blank" rel="noopener noreferrer" title="${esc(t(badge.title))} · ${esc(t(badge.label))}" aria-label="${esc(t(badge.title))} · ${esc(t(badge.label))} ↗"><img width="60" height="60" src="${D.images[key]}" alt="${esc(t(badge.title))}"><span aria-hidden="true">↗</span></a>`
           }).join('')}
           </div>
-          <h1>Huiming Lin</h1>
-          <div class="cn-sub">林汇铭 · ${lang ? 'Founder & Managing Partner, Auslaw Partners' : '澳和律业创始人兼管理合伙人'}</div>
-          <p class="lead">${esc(t(D.meta.lead))}</p>
-          <p class="intro">${esc(t(D.meta.intro))}</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="#interact" class="c-btn c-btn-gold" id="jumpAI">${lang?"Ask AuslawGPT":"向 AuslawGPT 提问"} →</a><button type="button" class="c-btn" id="jumpTools">${lang ? 'Consultation checklist →' : '咨询准备清单 →'}</button>
-            <a href="${U('bookings')}" target="_blank" rel="noopener noreferrer" class="c-btn">${lang ? 'Official Auslaw Booking ↗' : '澳和律业正式预约 ↗'}</a>
+          <div class="regions">Australia · China · New Zealand</div>
+          <h1>Huiming Lin <span lang="zh-Hans">林汇铭</span></h1>
+          <p class="role">${lang?'Founder &amp; Managing Partner, Auslaw Partners':'澳和律业创始人兼管理合伙人'}</p>
+          <div class="statement" lang="en">From Cross-Border<br>Legal Practice <em>to Legal Tech.</em></div>
+          ${lang?'':'<p class="tagline">从跨境法律实务到法律科技</p>'}
+          <p class="purpose">${lang?'Making law more accessible through technology.':'让法律因科技而更加触手可及。'}</p>
+          <div class="hero-actions">
+            <a class="c-btn" href="#vPractice" id="profileLink">${lang?'Profile':'个人履历'}</a>
+            <a class="c-btn c-btn-gold" href="#vTools" id="jumpTools">${lang?'Legal Tech':'法律科技产品'} →</a>
+            <a class="c-btn" href="${U('bookings')}" target="_blank" rel="noopener noreferrer">${lang?'Book a consultation':'预约咨询'} ↗</a>
           </div>
         </div>
         <figure class="portrait-frame">
           <img src="${D.images.portrait}" fetchpriority="high" width="455" height="430" alt="${esc(t(D.meta.portraitAlt))}" />
           <figcaption>
-            <span>${esc(t(D.meta.kicker))}</span>
+            <span>Brisbane · Australia</span>
             <a href="${U('firm')}" target="_blank" rel="noopener noreferrer">${esc(t(D.meta.portraitCredit))} ↗</a>
           </figcaption>
         </figure>
 <div class="proof">${D.proofHighlights.map(x=>`<a href="${U(x.urlKey)}"><b>${x.year} ↗</b>${t(x.title)}</a>`).join('')}</div>
-<div class="quick"><a href="${root}faq/">${lang?'Frequently asked questions':'常见法律问题'} <span>↗</span></a><a href="#vTools">${lang?'Prepare for a consultation':'准备咨询材料'} <span>↓</span></a></div>
+<div class="quick"><a href="${root}faq/">${lang?'Frequently asked questions':'常见法律问题'} <span>↗</span></a><a href="#interact" id="jumpAI">${lang?'Ask AuslawGPT':'向 AuslawGPT 提问'} <span>↓</span></a></div>
       </div>
       <div class="juris-grid">
         ${D.about.registries.map(r => `
@@ -220,6 +223,7 @@
         <div><div class="j-code">04 · CONSULTATION TOOLS</div><h2>${lang ? 'Prepare for a consultation' : '咨询准备与法律问答'}</h2></div>
         <p>${lang ? 'Choose a topic, location and stage to download a checklist. Your selections stay on this device.' : '选择事项、地区和当前阶段即可下载清单。所选内容仅在本机处理。'}</p>
       </div>
+      <a class="c-btn" style="margin-bottom:18px" href="https://qldlandtax.sites.auslaw.com.au/" target="_blank" rel="noopener noreferrer">${lang?'Queensland land tax calculator':'昆士兰土地税计算器'} ↗</a>
       <div class="g-2">
         <!-- Pill Wizard -->
         <div class="card">
@@ -337,6 +341,6 @@ async function showAnswer(){const val=q.value.trim();if(!val)return;answer.hidde
 
   render();
   document.querySelector('.cmd-brand').onclick=()=>{activeView='overview';syncViewVisibility()};
-  document.querySelector('.quick a[href="#vTools"]').onclick=()=>{activeView='tools';syncViewVisibility()};
+  document.getElementById('profileLink').onclick=()=>{activeView='practice';syncViewVisibility()};
   if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 })();

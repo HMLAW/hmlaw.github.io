@@ -370,3 +370,15 @@ body.light .wp.active{background:#805817;color:white}.quick a, .proof a{line-hei
 @media(max-width:760px){#interact{order:-1}.honour-strip{justify-content:space-between;gap:4px}.honour-strip a{width:21%;max-width:64px}.tech-hero>div:first-child{padding:20px}}
 .honour-strip span{font-family:system-ui,sans-serif}
 @media(max-width:500px){.tech-hero .cn-sub{font-size:18px;line-height:1.5;text-wrap:balance}.tech-hero .lead{font-size:16px;text-wrap:balance}}
+
+.tech-hero>div:first-child{container-type:inline-size}
+.tech-hero .regions{color:var(--gold);text-transform:uppercase;font-size:clamp(10px,2.3cqw,12px);font-weight:700;letter-spacing:.13em}
+.tech-hero h1{margin:9px 0 6px;font-size:clamp(29px,10cqw,58px);letter-spacing:-.045em}
+.tech-hero h1 span{font-size:.51em;letter-spacing:.06em;white-space:nowrap;font-weight:500;margin-left:.18em}
+.role,.purpose{font-size:clamp(13px,3.2cqw,16px);color:var(--muted);margin:0;text-wrap:balance}
+.statement{margin:clamp(18px,4cqw,26px) 0 10px;padding-top:clamp(16px,4cqw,24px);border-top:1px solid var(--line);font:500 clamp(22px,6.8cqw,42px)/1.14 Georgia,serif;letter-spacing:-.025em}
+.statement em{display:inline-block;color:var(--gold)}
+.tagline{margin:12px 0 4px;font-size:clamp(17px,4.6cqw,24px);font-weight:650;color:var(--gold)}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.hero-actions a{min-height:40px;justify-content:center}
+@media(max-width:500px){.hero-actions{gap:5px}.hero-actions a{padding:8px 6px;font-size:12px}.tech-hero .regions{letter-spacing:.08em}.tech-hero .statement{font-size:8.1cqw}.statement em{display:block}.tech-hero h1{font-size:10.8cqw}.honour-strip{margin-bottom:18px}}
